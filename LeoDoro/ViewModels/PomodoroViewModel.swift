@@ -1,26 +1,49 @@
 //
 //  PomodoroViewModel.swift
-//  LeoDoro
+//  Leodoro
 //
-//  Created by Schütz Matthias on 24.11.26.
+//  Created by Matthias Schütz on 24.11.26.
 //
-
+ 
 import Foundation
 import SwiftUI
-
+ 
 @Observable
 class PomodoroViewModel {
+ 
     var pomodoroManager: PomodoroManager
-    
-    var progress: Double
+ 
     var progressColor: Color
-    var isProgressVisible: Bool
-    
+    var isProgressVisisble: Bool
+ 
     init(pomodoroManager: PomodoroManager) {
-        self.progress = 0
-        self.progressColor = .pomodoroRed
-        isProgressVisible = true
-        
         self.pomodoroManager = pomodoroManager
+ 
+        self.progressColor = .pomodoroRed
+        self.isProgressVisisble = true
+    }
+ 
+    var progress: Double {
+        pomodoroManager.progress
+    }
+ 
+    var progressString: String {
+        pomodoroManager.timeString
+    }
+ 
+    var isRunning: Bool {
+        pomodoroManager.isRunning
+    }
+ 
+    func start() {
+        pomodoroManager.start()
+    }
+ 
+    func pause() {
+        pomodoroManager.pause()
+    }
+ 
+    func reset() {
+        pomodoroManager.reset()
     }
 }
